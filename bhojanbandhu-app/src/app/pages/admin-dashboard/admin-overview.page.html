@@ -1,0 +1,114 @@
+<ion-content class="admin-child-content admin-overview">
+  <div class="ion-padding">
+  <ion-card class="admin-overview__filters">
+    <ion-card-header>
+      <ion-card-title class="admin-overview__filters-title">{{ 'ADMIN.FILTERS' | translate }}</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-grid>
+        <ion-row>
+          <ion-col size="12" sizeMd="3">
+            <ion-item class="admin-overview__filter-field" lines="full">
+              <ion-label position="stacked" class="admin-overview__field-label">{{ 'ADMIN.FROM_DATE' | translate }}</ion-label>
+              <ion-input type="date" [formControl]="filterForm.controls.fromDateUtc"></ion-input>
+            </ion-item>
+          </ion-col>
+          <ion-col size="12" sizeMd="3">
+            <ion-item class="admin-overview__filter-field" lines="full">
+              <ion-label position="stacked" class="admin-overview__field-label">{{ 'ADMIN.TO_DATE' | translate }}</ion-label>
+              <ion-input type="date" [formControl]="filterForm.controls.toDateUtc"></ion-input>
+            </ion-item>
+          </ion-col>
+          <ion-col size="12" sizeMd="3">
+            <ion-item class="admin-overview__filter-field" lines="full">
+              <ion-label position="stacked" class="admin-overview__field-label">{{ 'COMMON.STATUS' | translate }}</ion-label>
+              <ion-select [formControl]="filterForm.controls.status" interface="popover">
+                <ion-select-option *ngFor="let s of statuses" [value]="s">{{ statusLabel(s) }}</ion-select-option>
+              </ion-select>
+            </ion-item>
+          </ion-col>
+          <ion-col size="12" sizeMd="3">
+            <ion-item class="admin-overview__filter-field" lines="full">
+              <ion-label position="stacked" class="admin-overview__field-label">{{ 'ADMIN.CITY' | translate }}</ion-label>
+              <ion-input [formControl]="filterForm.controls.location" placeholder="e.g. Pune"></ion-input>
+            </ion-item>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+      <ion-button class="ion-margin-top" (click)="applyFilters()">{{ 'COMMON.APPLY' | translate }}</ion-button>
+      <ion-button class="ion-margin-top" color="medium" fill="outline" (click)="clearFilters()">{{ 'COMMON.CLEAR' | translate }}</ion-button>
+      <p class="admin-overview__filter-hint ion-margin-top">{{ 'ADMIN.FILTERS_HINT' | translate }}</p>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-grid *ngIf="dashboard?.summary as summary">
+    <ion-row>
+      <ion-col size="12" sizeMd="3">
+        <ion-card>
+          <ion-card-header>
+            <ion-card-subtitle>{{ 'ADMIN.TOTAL_DONATIONS' | translate }}</ion-card-subtitle>
+            <ion-card-title>{{ summary.totalDonations }}</ion-card-title>
+          </ion-card-header>
+        </ion-card>
+      </ion-col>
+      <ion-col size="12" sizeMd="3">
+        <ion-card>
+          <ion-card-header>
+            <ion-card-subtitle>{{ 'ADMIN.TOTAL_DELIVERIES' | translate }}</ion-card-subtitle>
+            <ion-card-title>{{ summary.totalDeliveries }}</ion-card-title>
+          </ion-card-header>
+        </ion-card>
+      </ion-col>
+      <ion-col size="12" sizeMd="3">
+        <ion-card>
+          <ion-card-header>
+            <ion-card-subtitle>{{ 'ADMIN.ACTIVE_NGOS' | translate }}</ion-card-subtitle>
+            <ion-card-title>{{ summary.activeNgosCount }}</ion-card-title>
+          </ion-card-header>
+        </ion-card>
+      </ion-col>
+      <ion-col size="12" sizeMd="3">
+        <ion-card>
+          <ion-card-header>
+            <ion-card-subtitle>{{ 'ADMIN.ACTIVE_VOLUNTEERS' | translate }}</ion-card-subtitle>
+            <ion-card-title>{{ summary.activeVolunteersCount }}</ion-card-title>
+          </ion-card-header>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <ion-grid>
+    <ion-row>
+      <ion-col size="12" sizeMd="6">
+        <ion-card>
+          <ion-card-header>
+            <ion-card-title>{{ 'ADMIN.DAILY_DONATIONS' | translate }}</ion-card-title>
+          </ion-card-header>
+          <ion-card-content>
+            <div class="chart-box">
+              <canvas #dailyDonationsChart></canvas>
+            </div>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+      <ion-col size="12" sizeMd="6">
+        <ion-card>
+          <ion-card-header>
+            <ion-card-title>{{ 'ADMIN.DELIVERY_STATUS' | translate }}</ion-card-title>
+          </ion-card-header>
+          <ion-card-content>
+            <div class="chart-box">
+              <canvas #statusChart></canvas>
+            </div>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <div class="ion-padding ion-text-center" *ngIf="loading">
+    <ion-spinner name="crescent"></ion-spinner>
+  </div>
+  </div>
+</ion-content>

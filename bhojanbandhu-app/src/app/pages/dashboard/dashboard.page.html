@@ -1,0 +1,39 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>{{ 'DASHBOARD.TITLE' | translate }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button fill="clear" (click)="toggleLanguage()">{{ languageLabel() }}</ion-button>
+      <ion-button fill="clear" (click)="openNotifications($event)">
+        <ion-icon name="notifications-outline"></ion-icon>
+        <ion-badge color="danger" *ngIf="unreadCount > 0">{{ unreadCount }}</ion-badge>
+      </ion-button>
+      <ion-button (click)="logout()">{{ 'COMMON.LOGOUT' | translate }}</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-card *ngIf="data">
+    <ion-card-header>
+      <ion-card-title>{{ 'DASHBOARD.IMPACT_SUMMARY' | translate }}</ion-card-title>
+      <ion-card-subtitle>{{ 'DASHBOARD.FROM_DELIVERED' | translate }}</ion-card-subtitle>
+    </ion-card-header>
+    <ion-card-content>
+      <p><b>{{ 'DASHBOARD.TOTAL_FOOD_SAVED' | translate }}:</b> {{ data.totalFoodSavedKg }} kg</p>
+      <p><b>{{ 'DASHBOARD.DELIVERIES' | translate }}:</b> {{ data.numberOfDeliveries }}</p>
+      <p><b>{{ 'DASHBOARD.PEOPLE_SERVED' | translate }}:</b> {{ data.peopleServedApprox }}</p>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>{{ 'DASHBOARD.CHART' | translate }}</ion-card-title>
+      <ion-card-subtitle>{{ 'DASHBOARD.SIMPLE_VISUALS' | translate }}</ion-card-subtitle>
+    </ion-card-header>
+    <ion-card-content>
+      <div class="chart-container">
+        <canvas #impactChart></canvas>
+      </div>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

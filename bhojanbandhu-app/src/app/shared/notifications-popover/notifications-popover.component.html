@@ -1,0 +1,26 @@
+<ion-list lines="full">
+  <ion-list-header>
+    <ion-label>{{ 'COMMON.NOTIFICATIONS' | translate }}</ion-label>
+  </ion-list-header>
+
+  <ion-item *ngIf="notifications.length === 0">
+    <ion-label color="medium">{{ 'COMMON.NO_DATA' | translate }}</ion-label>
+  </ion-item>
+
+  <ion-item *ngFor="let n of notifications">
+    <ion-label>
+      <h3>{{ n.message }}</h3>
+      <p>
+        <ion-text [color]="n.isRead ? 'medium' : 'primary'">
+          {{ n.createdAtUtc | date:'short' }}
+        </ion-text>
+      </p>
+    </ion-label>
+    <ion-badge *ngIf="!n.isRead" color="danger">!</ion-badge>
+  </ion-item>
+</ion-list>
+
+<div class="ion-padding">
+  <ion-button expand="block" (click)="markAllRead()">{{ 'COMMON.MARK_READ' | translate }}</ion-button>
+  <ion-button expand="block" fill="clear" (click)="close()">{{ 'COMMON.OK' | translate }}</ion-button>
+</div>

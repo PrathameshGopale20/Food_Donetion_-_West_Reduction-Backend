@@ -1,0 +1,123 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>{{ 'DONOR.TITLE' | translate }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button fill="clear" (click)="toggleLanguage()">{{ languageLabel() }}</ion-button>
+      <ion-button fill="clear" (click)="openNotifications($event)">
+        <ion-icon name="notifications-outline"></ion-icon>
+        <ion-badge color="danger" *ngIf="unreadCount > 0">{{ unreadCount }}</ion-badge>
+      </ion-button>
+      <ion-button (click)="logout()">{{ 'COMMON.LOGOUT' | translate }}</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="donor-page">
+  <ion-refresher slot="fixed" (ionRefresh)="loadMyDonations($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <div class="donor-page__inner ion-padding">
+    <ion-card class="donor-form-card">
+      <ion-card-header>
+        <ion-card-title>{{ 'DONOR.ADD_FOOD' | translate }}</ion-card-title>
+        <ion-card-subtitle>{{ 'DONOR.POSTED_HINT' | translate }}</ion-card-subtitle>
+      </ion-card-header>
+      <ion-card-content>
+        <form [formGroup]="form" (ngSubmit)="submit()">
+          <ion-item lines="full" class="donor-form-card__item">
+            <ion-label position="stacked">{{ 'DONOR.FOOD_NAME' | translate }}</ion-label>
+            <ion-input formControlName="foodName"></ion-input>
+          </ion-item>
+
+          <ion-item lines="full" class="donor-form-card__item">
+            <ion-label position="stacked">{{ 'COMMON.QUANTITY_KG' | translate }}</ion-label>
+            <ion-input type="number" formControlName="quantityKg"></ion-input>
+          </ion-item>
+
+          <ion-item lines="full" class="donor-form-card__item">
+            <ion-label position="stacked">{{ 'DONOR.FOOD_TYPE' | translate }}</ion-label>
+            <ion-select formControlName="foodType" interface="popover">
+              <ion-select-option value="Cooked">Cooked</ion-select-option>
+              <ion-select-option value="Dairy">Dairy</ion-select-option>
+              <ion-select-option value="Bakery">Bakery</ion-select-option>
+              <ion-select-option value="Raw">Raw</ion-select-option>
+              <ion-select-option value="Packaged">Packaged</ion-select-option>
+            </ion-select>
+          </ion-item>
+
+          <ion-item lines="full" class="donor-form-card__item">
+            <ion-label position="stacked">{{ 'COMMON.LOCATION' | translate }}</ion-label>
+            <ion-textarea autoGrow="true" formControlName="locationAddress"></ion-textarea>
+          </ion-item>
+
+          <ion-item lines="full" class="donor-form-card__item">
+            <ion-label position="stacked">{{ 'DONOR.LAT' | translate }}</ion-label>
+            <ion-input type="number" formControlName="latitude"></ion-input>
+          </ion-item>
+          <ion-item lines="full" class="donor-form-card__item">
+            <ion-label position="stacked">{{ 'DONOR.LON' | translate }}</ion-label>
+            <ion-input type="number" formControlName="longitude"></ion-input>
+          </ion-item>
+
+          <ion-item lines="full" class="donor-form-card__item">
+            <ion-label position="stacked">{{ 'DONOR.TEMP_C' | translate }}</ion-label>
+            <ion-input type="number" formControlName="currentTemperatureCelsius"></ion-input>
+          </ion-item>
+
+          <ion-button expand="block" type="submit" class="donor-form-card__submit ion-margin-top">
+            {{ 'DONOR.POST_FOOD' | translate }}
+          </ion-button>
+        </form>
+      </ion-card-content>
+    </ion-card>
+
+    <section class="donor-list-section" aria-labelledby="donor-list-heading">
+      <div class="donor-list-section__head">
+        <h2 id="donor-list-heading" class="donor-list-section__title">{{ 'DONOR.MY_DONATIONS' | translate }}</h2>
+        <p class="donor-list-section__subtitle">{{ 'DONOR.MY_DONATIONS_SUB' | translate }}</p>
+      </div>
+
+      <div *ngIf="listLoading && myDonations.length === 0" class="donor-list-section__loading">
+        <ion-spinner name="crescent"></ion-spinner>
+      </div>
+
+      <p *ngIf="!listLoading && myDonations.length === 0" class="donor-list-section__empty">
+        {{ 'DONOR.NO_DONATIONS' | translate }}
+      </p>
+
+      <article *ngFor="let d of myDonations" class="donation-card">
+        <div class="donation-card__top">
+          <div class="donation-card__title-block">
+            <h3 class="donation-card__food-name">{{ d.foodName }}</h3>
+            <span class="donation-card__meta">{{ 'COMMON.QTY_KG_SHORT' | translate: { kg: d.quantityKg } }} · {{ d.foodType }}</span>
+          </div>
+          <span [class]="statusClass(d.status)">{{ statusTranslateKey(d.status) | translate }}</span>
+        </div>
+
+        <div class="donation-card__chips">
+          <app-priority-chip [urgency]="d.urgencyLevel"></app-priority-chip>
+        </div>
+
+        <dl class="donation-card__details">
+          <div class="donation-card__row">
+            <dt>{{ 'COMMON.PICKUP' | translate }}</dt>
+            <dd>{{ d.locationAddress }}</dd>
+          </div>
+          <div class="donation-card__row">
+            <dt>{{ 'COMMON.EXPIRES' | translate }}</dt>
+            <dd>{{ d.expiresAtUtc | date: 'short' }}</dd>
+          </div>
+          <div class="donation-card__row" *ngIf="d.createdAtUtc">
+            <dt>{{ 'DONOR.POSTED_ON' | translate }}</dt>
+            <dd>{{ d.createdAtUtc | date: 'short' }}</dd>
+          </div>
+          <div class="donation-card__row" *ngIf="d.acceptedNgoName">
+            <dt>{{ 'DONOR.ACCEPTED_BY' | translate }}</dt>
+            <dd>{{ d.acceptedNgoName }}</dd>
+          </div>
+        </dl>
+      </article>
+    </section>
+  </div>
+</ion-content>

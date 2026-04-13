@@ -1,0 +1,96 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>{{ 'VOLUNTEER.TITLE' | translate }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button fill="clear" (click)="toggleLanguage()">{{ languageLabel() }}</ion-button>
+      <ion-button fill="clear" (click)="openNotifications($event)">
+        <ion-icon name="notifications-outline"></ion-icon>
+        <ion-badge color="danger" *ngIf="unreadCount > 0">{{ unreadCount }}</ion-badge>
+      </ion-button>
+      <ion-button (click)="logout()">{{ 'COMMON.LOGOUT' | translate }}</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-refresher slot="fixed" (ionRefresh)="load($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <div class="ion-padding">
+    <div *ngIf="loading && tasks.length === 0 && pipelineFood.length === 0" class="ion-text-center ion-padding">
+      <ion-spinner name="crescent"></ion-spinner>
+    </div>
+
+    <section class="vol-section" *ngIf="!loading || pipelineFood.length > 0">
+      <h2 class="vol-section__title">{{ 'VOLUNTEER.ALL_ACTIVE_FOOD' | translate }}</h2>
+      <p class="vol-section__hint">{{ 'VOLUNTEER.ALL_ACTIVE_FOOD_HINT' | translate }}</p>
+
+      <p class="vol-empty" *ngIf="!loading && pipelineFood.length === 0">{{ 'VOLUNTEER.NO_ACTIVE_FOOD' | translate }}</p>
+
+      <ion-card class="vol-pipeline__card" *ngFor="let d of pipelineFood">
+        <ion-card-content>
+          <div class="vol-pipeline__head">
+            <div>
+              <h3 class="vol-pipeline__food-name">{{ d.foodName }}</h3>
+              <p class="vol-pipeline__meta">{{ 'COMMON.QTY_KG_SHORT' | translate: { kg: d.quantityKg } }} · {{ d.foodType }}</p>
+            </div>
+            <span [class]="donationStatusClass(d.status)">{{ donationStatusKey(d.status) | translate }}</span>
+          </div>
+
+          <div class="ion-padding-bottom">
+            <app-priority-chip [urgency]="d.urgencyLevel"></app-priority-chip>
+          </div>
+
+          <p class="vol-pipeline__row" *ngIf="d.donorName"><b>{{ 'VOLUNTEER.FROM_DONOR' | translate }}:</b> {{ d.donorName }}</p>
+          <p class="vol-pipeline__row"><b>{{ 'COMMON.PICKUP' | translate }}:</b> {{ d.locationAddress }}</p>
+          <p class="vol-pipeline__row" *ngIf="d.acceptedNgoName"><b>{{ 'DONOR.ACCEPTED_BY' | translate }}:</b> {{ d.acceptedNgoName }}</p>
+          <p class="vol-pipeline__row"><b>{{ 'COMMON.EXPIRES' | translate }}:</b> {{ d.expiresAtUtc | date:'short' }}</p>
+
+          <span class="vol-pipeline__badge-other" *ngIf="showAssignedToOther(d)">{{ 'VOLUNTEER.ASSIGNED_TO_OTHER' | translate }}</span>
+
+          <ion-button
+            *ngIf="canTakeDelivery(d)"
+            expand="block"
+            class="ion-margin-top"
+            [disabled]="assignBusyDonationId === d.id"
+            (click)="takeDelivery(d)"
+          >
+            <ion-spinner *ngIf="assignBusyDonationId === d.id" name="crescent" class="ion-margin-end"></ion-spinner>
+            {{ 'VOLUNTEER.TAKE_DELIVERY' | translate }}
+          </ion-button>
+        </ion-card-content>
+      </ion-card>
+    </section>
+
+    <section class="vol-section">
+      <h2 class="vol-section__title">{{ 'VOLUNTEER.MY_ASSIGNMENTS' | translate }}</h2>
+
+      <ion-list>
+        <ion-card *ngFor="let t of tasks">
+          <ion-card-header>
+            <ion-card-title>{{ t.foodName }}</ion-card-title>
+            <ion-card-subtitle>{{ t.quantityKg }} kg • {{ t.status }}</ion-card-subtitle>
+          </ion-card-header>
+          <ion-card-content>
+            <div class="ion-padding-bottom">
+              <app-priority-chip [urgency]="t.urgencyLevel"></app-priority-chip>
+            </div>
+            <p><b>{{ 'COMMON.PICKUP' | translate }}:</b> {{ t.locationAddress }}</p>
+            <p *ngIf="distanceToNgoKmByAssignmentId[t.assignmentId] as km">
+              <b>{{ 'COMMON.DISTANCE_KM' | translate:{ km: (km | number:'1.1-1') } }}</b>
+              <span *ngIf="t.acceptedNgoName"> ({{ t.acceptedNgoName }})</span>
+            </p>
+            <p><b>{{ 'COMMON.EXPIRES' | translate }}:</b> {{ t.expiresAtUtc | date:'short' }}</p>
+            <p><b>{{ 'COMMON.URGENCY' | translate }}:</b> {{ t.urgencyLevel }}</p>
+
+            <ion-button expand="block" (click)="picked(t)" [disabled]="!isTaskStatus(t, 'assigned')">{{ 'VOLUNTEER.PICK_FOOD' | translate }}</ion-button>
+            <ion-button expand="block" color="success" (click)="delivered(t)" [disabled]="!isTaskStatus(t, 'picked')">{{ 'VOLUNTEER.DELIVERED' | translate }}</ion-button>
+          </ion-card-content>
+        </ion-card>
+      </ion-list>
+
+      <div class="vol-empty" *ngIf="!loading && tasks.length === 0">{{ 'VOLUNTEER.NO_TASKS' | translate }}</div>
+    </section>
+  </div>
+</ion-content>

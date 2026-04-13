@@ -1,0 +1,25 @@
+<ion-card class="timeline-wrap">
+  <ion-card-header>
+    <ion-card-subtitle>{{ 'deliveryTimeline' | translate }}</ion-card-subtitle>
+  </ion-card-header>
+  <ion-card-content>
+    <div class="steps">
+      <div
+        *ngFor="let s of steps; let i = index"
+        class="step"
+        [class.current]="i === currentIndex"
+        [class.past]="i < currentIndex"
+      >
+        <div class="step-marker">
+          <ion-icon [name]="s.icon" [color]="stepColor(i)"></ion-icon>
+          <ion-badge *ngIf="i === currentIndex" color="warning">{{ 'currentStep' | translate }}</ion-badge>
+        </div>
+        <div class="step-body">
+          <strong>{{ s.labelKey | translate }}</strong>
+          <div class="ts" *ngIf="stepTime(i) as t">{{ t | date: 'short' }}</div>
+          <ion-text *ngIf="!stepTime(i)" color="medium" class="ts">—</ion-text>
+        </div>
+      </div>
+    </div>
+  </ion-card-content>
+</ion-card>

@@ -1,0 +1,11 @@
+<ion-chip [color]="color">
+  <ion-label>
+    <span class="emoji">{{ emoji }}</span>
+    <ng-container *ngIf="normalized !== 'Unknown'; else rawUrgency">
+      {{ translateKey | translate }}
+    </ng-container>
+    <ng-template #rawUrgency>
+      {{ urgency }}
+    </ng-template>
+  </ion-label>
+</ion-chip>

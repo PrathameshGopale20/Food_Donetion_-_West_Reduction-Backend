@@ -1,0 +1,100 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>{{ 'NGO.TITLE' | translate }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button fill="clear" (click)="toggleLanguage()">{{ languageLabel() }}</ion-button>
+      <ion-button fill="clear" (click)="openNotifications($event)">
+        <ion-icon name="notifications-outline"></ion-icon>
+        <ion-badge color="danger" *ngIf="unreadCount > 0">{{ unreadCount }}</ion-badge>
+      </ion-button>
+      <ion-button (click)="logout()">{{ 'COMMON.LOGOUT' | translate }}</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-refresher slot="fixed" (ionRefresh)="load($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <div class="ion-padding" *ngIf="loading && items.length === 0">
+    <ion-spinner name="crescent"></ion-spinner>
+  </div>
+
+  <ion-list>
+    <ion-list-header>
+      <ion-label>{{ 'NGO.AVAILABLE' | translate }}</ion-label>
+    </ion-list-header>
+    <ion-card *ngFor="let f of items">
+      <ion-card-header>
+        <ion-card-title>{{ f.foodName }}</ion-card-title>
+        <ion-card-subtitle>{{ f.quantityKg }} kg • {{ f.foodType }}</ion-card-subtitle>
+      </ion-card-header>
+      <ion-card-content>
+        <div class="ion-padding-bottom">
+          <app-priority-chip [urgency]="f.urgencyLevel"></app-priority-chip>
+        </div>
+        <p><b>{{ 'COMMON.LOCATION' | translate }}:</b> {{ f.locationAddress }}</p>
+        <p *ngIf="distanceKmByDonationId[f.id] as km">
+          <b>{{ 'COMMON.DISTANCE_KM' | translate:{ km: (km | number:'1.1-1') } }}</b>
+        </p>
+        <p><b>{{ 'COMMON.EXPIRES' | translate }}:</b> {{ f.expiresAtUtc | date:'short' }}</p>
+        <p><b>{{ 'COMMON.URGENCY' | translate }}:</b> {{ f.urgencyLevel }}</p>
+
+        <ion-card *ngIf="recommendations.get(f.id) as rec" color="light">
+          <ion-card-header>
+            <ion-card-title>{{ 'NGO.RECOMMENDED_NGO' | translate }}</ion-card-title>
+            <ion-card-subtitle>{{ 'NGO.AI_SUGGESTION' | translate }}</ion-card-subtitle>
+          </ion-card-header>
+          <ion-card-content>
+            <p><b>{{ rec.ngoName }}</b></p>
+            <p>Distance: {{ rec.distanceKm }} km</p>
+            <p>Score: {{ rec.matchScore }}</p>
+            <p class="ion-text-wrap">{{ rec.reason }}</p>
+          </ion-card-content>
+        </ion-card>
+
+        <ion-button expand="block" fill="outline" (click)="recommend(f.id)">{{ 'NGO.GET_RECOMMENDATION' | translate }}</ion-button>
+        <ion-button expand="block" (click)="accept(f.id)">{{ 'NGO.ACCEPT_FOOD' | translate }}</ion-button>
+      </ion-card-content>
+    </ion-card>
+  </ion-list>
+
+  <div class="ion-padding" *ngIf="!loading && items.length === 0">
+    <ion-text color="medium">{{ 'NGO.NO_POSTED' | translate }}</ion-text>
+  </div>
+
+  <ion-list>
+    <ion-list-header>
+      <ion-label>{{ 'NGO.ACCEPTED' | translate }}</ion-label>
+    </ion-list-header>
+    <ion-card *ngFor="let f of acceptedItems">
+      <ion-card-header>
+        <ion-card-title>{{ f.foodName }}</ion-card-title>
+        <ion-card-subtitle>{{ f.quantityKg }} kg • {{ f.foodType }}</ion-card-subtitle>
+      </ion-card-header>
+      <ion-card-content>
+        <div class="ion-padding-bottom">
+          <app-priority-chip [urgency]="f.urgencyLevel"></app-priority-chip>
+        </div>
+        <p><b>{{ 'COMMON.LOCATION' | translate }}:</b> {{ f.locationAddress }}</p>
+        <p><b>{{ 'COMMON.STATUS' | translate }}:</b> {{ f.status }}</p>
+        <p><b>{{ 'COMMON.EXPIRES' | translate }}:</b> {{ f.expiresAtUtc | date:'short' }}</p>
+        <p><b>{{ 'COMMON.URGENCY' | translate }}:</b> {{ f.urgencyLevel }}</p>
+
+        <ion-button
+          *ngIf="canAssignVolunteerAuto(f)"
+          expand="block"
+          fill="outline"
+          (click)="assignVolunteerAuto(f)"
+        >
+          {{ 'NGO.ASSIGN_VOLUNTEER_AUTO' | translate }}
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+  </ion-list>
+
+  <div class="ion-padding" *ngIf="!loading && acceptedItems.length === 0">
+    <ion-text color="medium">{{ 'NGO.NO_ACCEPTED' | translate }}</ion-text>
+  </div>
+</ion-content>

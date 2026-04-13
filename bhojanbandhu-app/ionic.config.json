@@ -1,0 +1,7 @@
+{
+  "name": "bhojanbandhu-app",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

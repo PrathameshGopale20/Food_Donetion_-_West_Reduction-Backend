@@ -1,0 +1,95 @@
+.vol-section {
+  margin-bottom: 1.25rem;
+}
+
+.vol-section__title {
+  margin: 0 0 0.35rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ion-text-color, #0f172a);
+}
+
+.vol-section__hint {
+  margin: 0 0 0.85rem;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--ion-color-medium-shade, #64748b);
+}
+
+.vol-pipeline__card {
+  margin-bottom: 0.75rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.07);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.vol-pipeline__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.vol-pipeline__food-name {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.vol-pipeline__meta {
+  margin: 0.2rem 0 0;
+  font-size: 0.8rem;
+  color: var(--ion-color-medium-shade, #64748b);
+}
+
+.vol-pipeline__status {
+  flex-shrink: 0;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.55rem;
+  border-radius: 999px;
+}
+
+.vol-pipeline__status--posted {
+  background: rgba(59, 130, 246, 0.12);
+  color: #1d4ed8;
+}
+
+.vol-pipeline__status--accepted {
+  background: rgba(20, 184, 166, 0.15);
+  color: #0f766e;
+}
+
+.vol-pipeline__status--assigned {
+  background: rgba(245, 158, 11, 0.18);
+  color: #b45309;
+}
+
+.vol-pipeline__status--picked {
+  background: rgba(249, 115, 22, 0.16);
+  color: #c2410c;
+}
+
+.vol-pipeline__row {
+  margin: 0.35rem 0 0;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.vol-pipeline__badge-other {
+  display: inline-block;
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ion-color-warning-shade, #b45309);
+}
+
+.vol-empty {
+  padding: 0.75rem 0;
+  font-size: 0.9rem;
+  color: var(--ion-color-medium, #92949c);
+}

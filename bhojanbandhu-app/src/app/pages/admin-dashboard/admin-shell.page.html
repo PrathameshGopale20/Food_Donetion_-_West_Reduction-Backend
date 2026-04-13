@@ -1,0 +1,28 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>{{ 'ADMIN.TITLE' | translate }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button fill="clear" (click)="toggleLanguage()">{{ languageLabel() }}</ion-button>
+      <ion-button fill="clear" (click)="openNotifications($event)">
+        <ion-icon name="notifications-outline"></ion-icon>
+        <ion-badge color="danger" *ngIf="unreadCount > 0">{{ unreadCount }}</ion-badge>
+      </ion-button>
+      <ion-button (click)="logout()">{{ 'COMMON.LOGOUT' | translate }}</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+  <ion-toolbar class="admin-shell__nav-toolbar">
+    <ion-segment scrollable="true" mode="md" class="admin-shell__segment">
+      <ion-segment-button value="overview" routerLink="/admin-dashboard/overview" routerLinkActive="segment-button-checked">
+        <ion-label>{{ 'ADMIN.NAV_OVERVIEW' | translate }}</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="urgent" routerLink="/admin-dashboard/urgent" routerLinkActive="segment-button-checked">
+        <ion-label>{{ 'ADMIN.NAV_URGENT' | translate }}</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="tracking" routerLink="/admin-dashboard/tracking" routerLinkActive="segment-button-checked">
+        <ion-label>{{ 'ADMIN.NAV_TRACKING' | translate }}</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+  </ion-toolbar>
+</ion-header>
+
+<ion-router-outlet></ion-router-outlet>

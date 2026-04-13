@@ -1,0 +1,10 @@
+.chart-container {
+  position: relative;
+  width: 100%;
+  min-height: 220px;
+  max-height: 320px;
+}
+
+.chart-container canvas {
+  max-width: 100% !important;
+}

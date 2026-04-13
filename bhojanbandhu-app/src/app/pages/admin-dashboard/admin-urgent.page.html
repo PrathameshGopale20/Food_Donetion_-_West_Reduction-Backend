@@ -1,0 +1,49 @@
+<ion-content class="admin-child-content">
+  <ion-refresher slot="fixed" (ionRefresh)="load($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <div class="ion-padding">
+    <p class="admin-urgent__hint">
+      <ion-text color="medium">{{ 'ADMIN.URGENT_PAGE_HINT' | translate }}</ion-text>
+    </p>
+
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>{{ 'ADMIN.URGENT_SECTION' | translate }}</ion-card-title>
+        <ion-card-subtitle *ngIf="summary">
+          {{ 'ADMIN.TOTAL_DONATIONS' | translate }}: {{ summary.totalDonations }} ·
+          {{ 'ADMIN.FILTERS_FROM_OVERVIEW' | translate }}
+        </ion-card-subtitle>
+      </ion-card-header>
+      <ion-card-content>
+        <div *ngIf="loading && urgentFood.length === 0" class="ion-text-center ion-padding">
+          <ion-spinner name="crescent"></ion-spinner>
+        </div>
+
+        <ion-list *ngIf="urgentFood.length > 0; else emptyUrgent">
+          <ion-item *ngFor="let food of urgentFood">
+            <ion-label>
+              <h2>
+                {{ food.foodName }}
+                <span class="ion-margin-start">({{ 'COMMON.QTY_KG_SHORT' | translate: { kg: food.quantityKg } }})</span>
+              </h2>
+              <p>
+                <b>{{ 'ADMIN.COL_DONOR' | translate }}:</b> {{ food.donorName }} |
+                <b>{{ 'COMMON.LOCATION' | translate }}:</b> {{ food.location }}
+              </p>
+              <p>
+                <b>{{ 'COMMON.EXPIRES' | translate }}:</b> {{ food.expiresAtUtc | date:'short' }} |
+                <b>{{ 'COMMON.STATUS' | translate }}:</b> {{ food.status }}
+              </p>
+              <app-priority-chip [urgency]="food.urgencyLevel"></app-priority-chip>
+            </ion-label>
+          </ion-item>
+        </ion-list>
+        <ng-template #emptyUrgent>
+          <ion-text color="medium">{{ 'ADMIN.URGENT_EMPTY' | translate }}</ion-text>
+        </ng-template>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>
